@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case-01</title>
+    <link rel="stylesheet" href="../assets/lib/normalize.css">
+
+    <style>
+        body{
+            background-color: #55fb02;
+        }
+
+        section{
+            display: flex;
+            text-align: center;
+            height: 90vh;
+            align-items: center;
+            margin-left: 50px;
+
+        }
+        div{
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: rgb(89, 65, 225);
+
+        }
+
+        img{
+            width: 80px;
+            height: auto;
+            margin-left: 30px;
+            margin-right: 30px;
+        }
+
+
+
+        .last img{
+            width: 400px;
+            height: auto;
+            margin-left: 40px;
+            margin-bottom: 69px;
+        }
+
+        .control-btn{
+            position: fixed;
+            top: 400px;
+            width: 100px;
+            height: 50px;
+            padding: 12px 16px;
+            border: none;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            z-index: 10;
+        }
+
+        .control-btn:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .control-btn:active{
+            transform: translateY(0);
+            opacity: 0.92;
+        }
+
+        .start-btn{
+            left: 80px;
+            background-color: rgb(250, 246, 11);
+            color: #050505;
+        }
+
+        .stop-btn{
+            left: 200px;
+            background-color: orangered;
+        }
+
+    </style>
+</head>
+<body>
+<button class="control-btn start-btn" id="startBtn" type="button">Start</button>
+<button class="control-btn stop-btn" id="stopBtn" type="button">Stop</button>
+
+<section>
+
+    <img src="../assets/bear.gif" alt="bear">
+
+    <div>A</div>
+
+    <img src="../assets/Lion.gif" alt="Lion">
+
+    <div>B</div>
+
+    <img src="../assets/Giraf.gif" alt="Giraf">
+
+    <div>C</div>
+
+    <img src="../assets/Tiger.gif" alt="Tiger">
+
+    <div>D</div>
+
+    <img src="../assets/Deer.gif" alt="deer">
+
+    <div>E</div>
+
+    <img src="../assets/Rabit.gif" alt="rabit">
+
+    <div>F</div>
+
+    <div class="underline"></div>
+
+    <div class="last">
+        <img src="../assets/cave.png" alt="cave">
+    </div>
+
+
+</section>
+
+<script>
+    var list = ['A' ,'B', 'C', 'D', 'E', 'F'];
+    var animationId = null;
+
+    function renderLetters(){
+        list.unshift(list.pop());
+        for(let i = 0; i < list.length; i++){
+            document.querySelectorAll('div')[i].innerText = list[i];
+        }
+    }
+
+    function startAnimation(){
+        if(animationId !== null){
+            return;
+        }
+
+        animationId = setInterval(renderLetters, 800);
+    }
+
+    function stopAnimation(){
+        clearInterval(animationId);
+        animationId = null;
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startAnimation);
+    document.getElementById('stopBtn').addEventListener('click', stopAnimation);
+
+
+</script>
+</body>
+</html>
